@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magia</title>
+
+<style>
+body{
+  margin:0;
+  background: radial-gradient(circle at top, #1b263b, #000);
+  font-family: Georgia, serif;
+  color:#f5e6c8;
+}
+
+/* Pantallas */
+.screen{
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+.active{display:flex;}
+
+/* Inicio */
+h1{
+  font-size:2.4rem;
+  margin-bottom:15px;
+}
+.subtitle{
+  font-size:1.1rem;
+  margin-bottom:30px;
+}
+.house{
+  font-size:1rem;
+  opacity:.85;
+  margin-bottom:40px;
+}
+.btn{
+  padding:15px 40px;
+  font-size:1.2rem;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(135deg,#7b2cbf,#3a86ff);
+  color:white;
+  cursor:pointer;
+}
+
+/* Imagen */
+.image-box{
+  position:relative;
+  width:90vw;
+  max-width:340px;
+}
+.image-box img{
+  width:100%;
+  border-radius:18px;
+  box-shadow:0 0 30px rgba(0,0,0,.8);
+}
+
+/* Botón varita */
+.wand-button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d6d;
+  color:white;
+  font-size:1.1rem;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,80,140,.9);
+}
+
+/* Corazón */
+.heart{
+  position:absolute;
+  top:40%;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ff4d6d;
+  color:white;
+  padding:16px 18px;
+  border-radius:50%;
+  font-size:1rem;
+  text-align:center;
+  box-shadow:0 0 30px rgba(255,80,140,1);
+  animation:pop .5s ease, beat 1.2s infinite;
+  white-space:pre-line;
+}
+
+@keyframes pop{
+  from{transform:translateX(-50%) scale(0);opacity:0;}
+  to{transform:translateX(-50%) scale(1);opacity:1;}
+}
+@keyframes beat{
+  0%,100%{transform:translateX(-50%) scale(1);}
+  50%{transform:translateX(-50%) scale(1.15);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA 1 -->
+<div class="screen active" id="inicio">
+  <h1>¿Te gusta la magia?</h1>
+  <div class="subtitle">
+    Hay cosas que solo se pueden decir<br>
+    con el corazón
+  </div>
+  <div class="house">
+    Ilvermorny · Durmstrang
+  </div>
+  <button class="btn" onclick="ir()">Tocar con amor</button>
+</div>
+
+<!-- PANTALLA 2 -->
+<div class="screen" id="imagen">
+  <div class="image-box">
+    <img src="./1767400326160.jpg" alt="Magia">
+    <div id="corazon"></div>
+  </div>
+  <button class="wand-button" onclick="magia()">Tocar la varita</button>
+</div>
+
+<script>
+function ir(){
+  document.getElementById("inicio").classList.remove("active");
+  document.getElementById("imagen").classList.add("active");
+}
+
+function magia(){
+  if(document.querySelector(".heart")) return;
+
+  const box = document.querySelector(".image-box");
+  const heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerText="Perdoname,\nte quiero muchote";
+  box.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),3500);
+}
+</script>
+
+</body>
+</html>
